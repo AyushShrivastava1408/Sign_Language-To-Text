@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Language to Text Converter</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <script>
+    // Auto-refresh prediction (still works internally, but not displayed)
+    async function updatePrediction() {
+      try {
+        const res = await fetch("/predict_text");
+        const data = await res.json();
+        // We are NOT showing prediction anymore, so nothing is updated
+      } catch (err) {
+        console.log("Error fetching prediction", err);
+      }
+    }
+    setInterval(updatePrediction, 500);
+  </script>
+</head>
+
+<body>
+  <h1>Sign Language to Text Converter</h1>
+
+  <div class="video-container">
+    <img src="{{ url_for('video') }}" width="640" height="480">
+  </div>
+
+  <!-- Removed prediction text completely -->
+
+</body>
+</html>
